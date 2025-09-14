@@ -46,7 +46,7 @@ public:
             if (w < 0) {
                 throw std::invalid_argument("Weights must be non-negative");
             }
-            w = w * n / sum;
+            w *= n / sum;
         }
         
         prob_.resize(n);
@@ -73,7 +73,7 @@ public:
             prob_[l] = weights[l];
             alias_[l] = g;
             
-            weights[g] = weights[g] + weights[l] - T(1);
+            weights[g] += weights[l] - T(1);
             
             if (weights[g] < T(1)) {
                 small.push_back(g);
